@@ -8,5 +8,11 @@ export const metadata: Metadata = {
     title: "Professional Engineering Services - Gen Engineering INC",
     description: "Expert structural steel detailing, BIM services, and connection design. Serving clients worldwide with precision and excellence.",
     url: 'https://www.genengg.com/services',
+    siteName: 'Gen Engineering INC',
+    locale: 'en_US',
+    type: 'website',
+  },
+  alternates: {
+    canonical: 'https://www.genengg.com/services',
   },
 }

@@ -8,5 +8,11 @@ export const metadata: Metadata = {
     title: "About Gen Engineering INC - Structural Engineering Excellence",
     description: "Discover our 10+ years of experience in structural steel detailing and engineering services. AISC certified with 2000+ completed projects.",
     url: 'https://www.genengg.com/about',
+    siteName: 'Gen Engineering INC',
+    locale: 'en_US',
+    type: 'website',
+  },
+  alternates: {
+    canonical: 'https://www.genengg.com/about',
   },
 }
