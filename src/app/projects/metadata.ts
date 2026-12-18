@@ -8,5 +8,11 @@ export const metadata: Metadata = {
     title: "Engineering Projects Portfolio - Gen Engineering INC",
     description: "View our extensive portfolio of 2000+ structural engineering projects delivered with excellence across diverse sectors.",
     url: 'https://www.genengg.com/projects',
+    siteName: 'Gen Engineering INC',
+    locale: 'en_US',
+    type: 'website',
+  },
+  alternates: {
+    canonical: 'https://www.genengg.com/projects',
   },
 }

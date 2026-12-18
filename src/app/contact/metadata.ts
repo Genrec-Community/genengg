@@ -8,5 +8,11 @@ export const metadata: Metadata = {
     title: "Contact Gen Engineering INC - Free Consultation",
     description: "Get in touch with our expert engineering team. Located in Lewes, Delaware, serving clients worldwide.",
     url: 'https://www.genengg.com/contact',
+    siteName: 'Gen Engineering INC',
+    locale: 'en_US',
+    type: 'website',
+  },
+  alternates: {
+    canonical: 'https://www.genengg.com/contact',
   },
 }
