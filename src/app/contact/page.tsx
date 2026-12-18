@@ -25,19 +25,30 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitStatus('idle')
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500))
-    
-    setIsSubmitting(false)
-    setSubmitStatus('success')
-    console.log("Form submitted:", formData)
-    
-    // Reset form after success
-    setTimeout(() => {
-      setFormData({ name: "", email: "", phone: "", message: "", projectType: "" })
-      setSubmitStatus('idle')
-    }, 3000)
+    const website = new FormData(e.currentTarget as HTMLFormElement).get("website")
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, website }),
+      })
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`)
+
+      setSubmitStatus('success')
+      // Reset form after success
+      setTimeout(() => {
+        setFormData({ name: "", email: "", phone: "", message: "", projectType: "" })
+        setSubmitStatus('idle')
+      }, 3000)
+    } catch {
+      // Keep what the visitor typed so they can retry
+      setSubmitStatus('error')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -280,7 +291,16 @@ export default function ContactPage() {
                       </div>
                     </div>
 
+                    {/* Spam trap, hidden from people */}
+                    <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
                     {/* Success/Error Messages */}
+                    {submitStatus === 'error' && (
+                      <div role="alert" className="bg-red-50 border border-red-200 text-red-800 px-4 sm:px-6 py-3 sm:py-4 rounded-xl text-sm sm:text-base">
+                        Sorry, your message couldn&apos;t be sent. Please email us at{" "}
+                        <a href="mailto:info@genengg.com" className="font-semibold underline">info@genengg.com</a>.
+                      </div>
+                    )}
                     <AnimatePresence>
                       {submitStatus === 'success' && (
                         <motion.div
